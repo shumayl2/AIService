@@ -40,4 +40,11 @@ public class UserController {
         UserResponse byId = userService.findById(userId);
         return new ResponseEntity<>(byId,HttpStatus.OK);
     }
+
+    @GetMapping("/validate/{userId}")
+    public ResponseEntity<Boolean> validateUser(@PathVariable String userId){
+        Boolean b = userService.validateUser(userId);
+        return new ResponseEntity<>(b,HttpStatus.OK);
+
+    }
 }

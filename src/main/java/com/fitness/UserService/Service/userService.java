@@ -36,9 +36,9 @@ public class userService {
         userRepo.save(userEntity1);
 
 
-//        if(userRepo.existsByEmail(userEntity1.getEmail())){
-//            throw new RuntimeException("User not exists");
-//        }
+        if(userRepo.existsByEmail(userEntity1.getEmail())){
+            throw new RuntimeException("Email already exists");
+        }
         UserResponse userResponse = mapper.mapUserEntityToUserResponse(userEntity1);
         return userResponse;
     }
@@ -59,5 +59,9 @@ public class userService {
         return userResponse;
 
 
+    }
+
+    public Boolean validateUser(String userid){
+        return userRepo.existsById(userid);
     }
 }
